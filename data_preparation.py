@@ -18,7 +18,7 @@ df = df.drop(columns=["casual", "registered", "instant"])
 df["hour_workingday"] = (df["hr"].astype(str) + "_" + df["workingday"].astype(str))
 
 calendar_features = [
-    "hr", "weekday", "season",
+    "hr", "weekday", "season", "mnth",
     "workingday", "yr", "hour_workingday"]
 weather_features = ["temp", "hum", "windspeed", "weathersit"]
 
@@ -27,13 +27,13 @@ target = "cnt"
 train_df = df[df["dteday"] < "2012-10-01"].copy()
 test_df = df[df["dteday"] >= "2012-10-01"].copy()
 
-X_train = train_df[calendar_features]
+x_train = train_df[calendar_features]
 y_train = train_df[target]
-X_test = test_df[calendar_features]
+x_test = test_df[calendar_features]
 y_test = test_df[target]
 
-print("Development:", X_train.shape)
-print("Test:", X_test.shape)
+print("Development:", x_train.shape)
+print("Test:", x_test.shape)
 
 joblib.dump(train_df, os.path.join(base, "development.pkl"))
 joblib.dump(test_df, os.path.join(base, "test.pkl"))
