@@ -27,7 +27,7 @@ x_B = df[features_B]
 
 def create_outer_folds(df):
     validation_starts = pd.date_range(
-        start="2012-04-01",
+        start="2012-03-01",
         end="2012-09-01",
         freq="MS"
     )
@@ -69,10 +69,10 @@ def build_model(categorical_features, numeric_features):
     search = GridSearchCV(
         estimator=model,
         param_grid={
-            "regressor__alpha": [0.01, 0.1, 1, 10, 100]
+            "regressor__alpha": np.logspace(-2, 4, 13)
         },
         cv=TimeSeriesSplit(
-            n_splits=3,
+            n_splits=5,
             test_size=24 * 14
         ),
         scoring=original_rmse,
@@ -438,7 +438,7 @@ results_B = report_results(
 comparison = compare_models(fold_results_A, fold_results_B, base)  
 
 # Final Test Evaluation
-RUN_FINAL_TEST = False
+RUN_FINAL_TEST = True
 if RUN_FINAL_TEST:
     final_models, final_alphas = fit_final_models(x_A, x_B, y, base)
 
